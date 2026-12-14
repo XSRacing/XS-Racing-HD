@@ -107,6 +107,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_vertical_guides_ = [-14.0]
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1221537422]
 layout_mode = 0
@@ -147,7 +148,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_jvuow")
 
-[node name="Button" type="Button" parent="." unique_id=568598457]
+[node name="ToMenu" type="Button" parent="." unique_id=568598457]
 material = SubResource("ShaderMaterial_f8067")
 layout_mode = 1
 anchors_preset = 8
@@ -172,6 +173,7 @@ text = "Press Start"
 script = ExtResource("5_aain1")
 hover_glitch_burst = 0.0
 press_sound = ExtResource("7_f8067")
+target_scene = "uid://ctd4dbp33wuir"
 
 [node name="Start" type="Label" parent="." unique_id=1875640683]
 visible = false

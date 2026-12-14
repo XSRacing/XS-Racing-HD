@@ -1,29 +1,51 @@
 [gd_scene format=3 uid="uid://ck26tsv1qhx0d"]
 
-[ext_resource type="Shader" uid="uid://ceu7g3mo4ld84" path="res://scripts/shader/nightsky.gdshader" id="1_mvwg3"]
+[ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="1_u63gq"]
+[ext_resource type="Script" uid="uid://df45e22i6cjp3" path="res://scripts/env/day_night.gd" id="2_qta6c"]
 [ext_resource type="PackedScene" uid="uid://bupiyhyrkiv3b" path="res://assets/models/objects/startfinish/startfinish.glb" id="3_q0rer"]
 [ext_resource type="PackedScene" uid="uid://gsc6figt1g7m" path="res://scenes/cars/dev/testcar.tscn" id="4_183f2"]
 [ext_resource type="PackedScene" uid="uid://dc30vgig6cp5r" path="res://assets/models/objects/bebpisroad/bepisr.glb" id="4_y1xfe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m6lcf"]
-shader = ExtResource("1_mvwg3")
-shader_parameter/zenith_color = Color(0.01, 0.015, 0.06, 1)
-shader_parameter/horizon_color = Color(0.06, 0.09, 0.2, 1)
-shader_parameter/ground_color = Color(0.005, 0.007, 0.015, 1)
-shader_parameter/horizon_falloff = 1.2
-shader_parameter/star_density = 140.3310061907225
-shader_parameter/star_amount = 0.66400003154
-shader_parameter/star_brightness = 1.9690000935275
-shader_parameter/twinkle_speed = 2.0550000976125
-shader_parameter/twinkle_strength = 0.6210000294975
-shader_parameter/band_normal = Vector3(0.3, 0.8, 0.5)
-shader_parameter/band_color = Color(0.35, 0.3, 0.6, 1)
-shader_parameter/band_intensity = 0.9250000439375
-shader_parameter/band_width = 12.0330005240675
-shader_parameter/moon_direction = Vector3(0.4, -0.01, -0.75)
+shader = ExtResource("1_u63gq")
+shader_parameter/time_of_day = 15.4000007315
+shader_parameter/path_tilt_degrees = 20.0
+shader_parameter/compass_offset_degrees = 0.0
+shader_parameter/night_zenith = Color(0.01, 0.02, 0.06, 1)
+shader_parameter/night_horizon = Color(0.04, 0.07, 0.16, 1)
+shader_parameter/dawn_zenith = Color(0.18, 0.28, 0.55, 1)
+shader_parameter/dawn_horizon = Color(0.98, 0.58, 0.32, 1)
+shader_parameter/day_zenith = Color(0.14, 0.45, 0.88, 1)
+shader_parameter/day_horizon = Color(0.65, 0.85, 0.98, 1)
+shader_parameter/dusk_zenith = Color(0.16, 0.18, 0.44, 1)
+shader_parameter/dusk_horizon = Color(0.92, 0.36, 0.38, 1)
+shader_parameter/sun_color = Color(1, 0.92, 0.72, 1)
+shader_parameter/sun_size = 0.035
+shader_parameter/sun_glow = 1.5
+shader_parameter/sun_rays = 0.35
 shader_parameter/moon_color = Color(0.9, 0.93, 1, 1)
 shader_parameter/moon_size = 0.03200000082147999
-shader_parameter/moon_glow = 0.346000016435
+shader_parameter/star_density = 140.3310061907225
+shader_parameter/star_twinkle = 3.0
+shader_parameter/horizon_curve = 3.0
+shader_parameter/milky_way_intensity = 0.85
+shader_parameter/milky_way_tilt_deg = 32.0
+shader_parameter/milky_way_core_col = Color(1, 0.78, 0.56, 1)
+shader_parameter/milky_way_arm_col = Color(0.36, 0.56, 0.95, 1)
+shader_parameter/galaxy_intensity = 0.9
+shader_parameter/planet_brightness = 1.6
+shader_parameter/meteor_frequency = 0.25
+shader_parameter/day_haze_strength = 0.35
+shader_parameter/cirrus_strength = 0.35
+shader_parameter/contrail_strength = 0.25
+shader_parameter/cloud_coverage = 0.0
+shader_parameter/cloud_softness = 0.15
+shader_parameter/cloud_scale = 0.25
+shader_parameter/cloud_wind = Vector2(0.008, 0.003)
+shader_parameter/storm = 0.0
+shader_parameter/lightning_flash = 0.0
+shader_parameter/fog_amount = 0.0
+shader_parameter/fog_color = Color(0.76, 0.82, 0.88, 1)
 
 [sub_resource type="Sky" id="Sky_c3ovu"]
 sky_material = SubResource("ShaderMaterial_m6lcf")
@@ -36,7 +58,6 @@ sky = SubResource("Sky_c3ovu")
 ambient_light_source = 3
 ambient_light_energy = 3.79
 reflected_light_source = 2
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.05655242, 0.060408264, 0.06640625, 1)
 fog_light_energy = 2.39
@@ -66,6 +87,9 @@ light_energy = 0.116
 light_angular_distance = 35.73
 light_specular = 0.0
 shadow_enabled = true
+script = ExtResource("2_qta6c")
+time_of_day = 15.696
+paused = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1914059519]
 mesh = SubResource("PlaneMesh_gdeyp")
@@ -96,11 +120,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 682.3316, 0.87610054, -378.65
 
 [node name="VehicleBody3D" parent="." unique_id=1351597670 instance=ExtResource("4_183f2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.77057, 5.220793, 403.73877)
-drivetrain = 1
-peak_torque_nm = 1115.0
-max_speed_kmh = 419.0
-final_drive = 9.35
+drivetrain = 2
+peak_torque_nm = 1570.0
+idle_rpm = 500.0
+peak_torque_rpm = 12000.0
+max_rpm = 15000.0
+low_end_torque = 1.0
+high_end_torque = 1.0
+drivetrain_efficiency = 1.0
+power_multiplier = 0.1
+max_speed_kmh = 360.0
+reverse_max_speed_kmh = 200.0
+rpm_smoothing = 50.0
+engine_brake_force = 30.0
+reverse_ratio = 2.55
+final_drive = 7.8
 shift_time = 0.0
 auto_upshift_rpm = 6900.0
 auto_downshift_rpm = 3650.0
-brake_force = 67.5
+steer_speed = 1.3
+steer_return_speed = 2.1
+brake_force = 95.0
+friction_slip = 12.3
+rolling_resistance = 0.011
+tyre_wear_enabled = true
+tyre_wear_rate = 0.2
+stiffness_front = 87.0
+stiffness_rear = 79.5
+roll_influence_front = 0.0
+roll_influence_rear = 0.0
+drag_coefficient = 0.15
+downforce_coefficient = 4.02
+boost_capacity = 422.0
+boost_drain_per_sec = 15.5
+boost_regen_per_sec = 89.5
+boost_regen_delay = 0.8
+boost_min_to_start = 7.0
+boost_power_multiplier = 2.05
+boost_extra_force = 5450.0
+boost_speed_bonus_kmh = 70.0

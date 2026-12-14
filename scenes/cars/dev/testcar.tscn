@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfsoyoh387lou" path="res://scripts/car/testcar2.gd" id="1_aqdhn"]
 [ext_resource type="AudioStream" uid="uid://b6trt50rwnhr2" path="res://assets/sounds/car/ENGINT1.WAV" id="2_fl0ry"]
+[ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="2_vi3sr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
 size = Vector3(2.1000001, 1, 4)
@@ -77,6 +78,19 @@ mesh = SubResource("CylinderMesh_gdeyp")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=508176191]
 transform = Transform3D(-1, 0, -8.742278e-08, -1.4190106e-08, 0.98673886, 0.16231589, 8.626345e-08, 0.16231589, -0.98673886, 0, 1.8888223, -5.365226)
 fov = 68.90669
+
+[node name="GridContainer" type="GridContainer" parent="Camera3D" unique_id=1709619032]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Camera3D/GridContainer" unique_id=337722675]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 110
+text = "--/--"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1595293146]
 stream = ExtResource("2_fl0ry")

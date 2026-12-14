@@ -1,5 +1,84 @@
 [gd_scene format=3 uid="uid://ctd4dbp33wuir"]
 
+[ext_resource type="Texture2D" uid="uid://cb2hkd6yfcn7n" path="res://assets/img/sys/logo copy.png" id="2_cx0sj"]
+[ext_resource type="Shader" uid="uid://dho10p8mk8k44" path="res://scripts/shader/buuon.gdshader" id="3_ntye7"]
+[ext_resource type="VideoStream" uid="uid://b3jmmqk0iw8ew" path="res://assets/fmv/bgvv.ogv" id="3_w6y0u"]
+[ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="4_cghgw"]
+[ext_resource type="Script" uid="uid://cxjbh7p46i7p7" path="res://scripts/util/btn_anim.gd" id="5_cx0sj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1pxh0"]
+shader = ExtResource("3_ntye7")
+shader_parameter/top_color = Color(0.30588236, 0.19215687, 1, 1)
+shader_parameter/mid_color = Color(0.2901961, 0.44705883, 1, 1)
+shader_parameter/bottom_color = Color(0.05, 0.25, 0.62, 1)
+shader_parameter/horizon_pos = 0.35300001513756
+shader_parameter/horizon_sharpness = 0.29400001326647995
+shader_parameter/chrome_contrast = 1.4430000447925
+shader_parameter/gradient_mix = 1.0
+shader_parameter/bevel_highlight_color = Color(1, 1, 1, 0.85)
+shader_parameter/bevel_strength = 1.5
+shader_parameter/bevel_offset_px = 2.81600011001
+shader_parameter/metal_grain_strength = 0.0
+shader_parameter/metal_grain_scale = 120.0
+shader_parameter/glint_density = 14.0
+shader_parameter/glint_intensity = 0.65
+shader_parameter/glint_speed = 1.1090000526775
+shader_parameter/italic_slant = 4.6581399848477645e-09
+shader_parameter/letter_stretch_x = 1.0
+shader_parameter/perspective_x = 0.0
+shader_parameter/wave_amp = 1.4
+shader_parameter/wave_freq = 6.0
+shader_parameter/wave_speed = 4.5
+shader_parameter/idle_breathe_alpha = 0.12
+shader_parameter/breathe_speed = 2.6
+shader_parameter/laser_color = Color(0.65, 0.98, 1, 0.95)
+shader_parameter/laser_width = 0.40000000596046
+shader_parameter/laser_angle = 0.45
+shader_parameter/laser_speed = 0.2710002503725004
+shader_parameter/laser_repeat_gap = 4.0
+shader_parameter/secondary_sheen_mix = 0.3170000150575
+shader_parameter/speedline_density = 0.0
+shader_parameter/speedline_strength = 0.12
+shader_parameter/outline_color = Color(0.02, 0.08, 0.18, 0.95)
+shader_parameter/outline_width = 4.0
+shader_parameter/shadow_color = Color(0, 0.02, 0.08, 0.75)
+shader_parameter/shadow_offset_px = Vector2(3, 4)
+shader_parameter/glow_color = Color(0, 0.88, 1, 0.85)
+shader_parameter/glow_radius = 2.6090001239275002
+shader_parameter/glow_intensity = 0.7450000353875
+shader_parameter/glow_pulse_speed = 5.2870002511325
+shader_parameter/scanline_density = 0.0
+shader_parameter/scanline_strength = 0.14
+shader_parameter/scanline_scroll = 6.0
+shader_parameter/chroma_aberration = 0.65
+shader_parameter/glitch_amount = 0.0
+shader_parameter/glitch_speed = 14.0
+shader_parameter/glitch_rgb_split = 2.5
+shader_parameter/scan_wipe = 0.0
+shader_parameter/scan_wipe_edge = 0.06
+shader_parameter/hover_amount = 0.130000006175
+shader_parameter/press_amount = 0.19600000931
+shader_parameter/hover_top_color = Color(0, 0.9607843, 0.72156864, 1)
+shader_parameter/hover_bottom_color = Color(0, 0.47843137, 1, 1)
+shader_parameter/hover_glow_color = Color(0, 0.72156864, 1, 1)
+shader_parameter/press_flash_color = Color(0.5411765, 0.9490196, 0.8509804, 1)
+shader_parameter/hover_lift_px = 2.5
+shader_parameter/hover_extra_slant = 0.06
+shader_parameter/hover_boost = 0.52800002508
+shader_parameter/press_sink_px = 4.1950001992625
+shader_parameter/press_dim = 0.258000012255
+shader_parameter/press_flash = 0.07600000361
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c031c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wuxg6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m6lcf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c3ovu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gdeyp"]
+
 [node name="Control" type="Control" unique_id=1237621839]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +86,95 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="BGV" type="VideoStreamPlayer" parent="." unique_id=1595901762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("3_w6y0u")
+volume_db = -80.0
+autoplay = true
+expand = true
+loop = true
+
+[node name="BGVBLUR" type="ColorRect" parent="BGV" unique_id=1711787547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24609375, 0.24609375, 0.24609375, 0.3372549)
+
+[node name="TextureRect" type="TextureRect" parent="BGV/BGVBLUR" unique_id=1362381378]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -623.0
+offset_top = -327.0
+offset_right = -123.0
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5261729, 2.5261729)
+texture = ExtResource("2_cx0sj")
+
+[node name="MenuMusic" type="AudioStreamPlayer2D" parent="BGV/BGVBLUR" unique_id=1554445056]
+
+[node name="Buttons" type="Node" parent="BGV/BGVBLUR" unique_id=177547610]
+
+[node name="Start" type="Button" parent="BGV/BGVBLUR/Buttons" unique_id=1032699769]
+material = SubResource("ShaderMaterial_1pxh0")
+offset_top = 2.0
+offset_right = 525.0
+offset_bottom = 209.0
+theme_override_fonts/font = ExtResource("4_cghgw")
+theme_override_font_sizes/font_size = 110
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c031c")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wuxg6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m6lcf")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3ovu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gdeyp")
+text = "START"
+script = ExtResource("5_cx0sj")
+target_scene = "uid://chi4tos2d3ghr"
+
+[node name="Options" type="Button" parent="BGV/BGVBLUR/Buttons" unique_id=1514897982]
+material = SubResource("ShaderMaterial_1pxh0")
+offset_left = 703.0
+offset_top = 1.0
+offset_right = 1228.0
+offset_bottom = 208.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_cghgw")
+theme_override_font_sizes/font_size = 110
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c031c")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wuxg6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m6lcf")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3ovu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gdeyp")
+text = "OPTIONS"
+
+[node name="Quit" type="Button" parent="BGV/BGVBLUR/Buttons" unique_id=1356469779]
+material = SubResource("ShaderMaterial_1pxh0")
+offset_left = 1398.0
+offset_top = 2.0
+offset_right = 1923.0
+offset_bottom = 209.0
+theme_override_fonts/font = ExtResource("4_cghgw")
+theme_override_font_sizes/font_size = 110
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c031c")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wuxg6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m6lcf")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c3ovu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gdeyp")
+text = "QUIT"
+script = ExtResource("5_cx0sj")
+quit_on_press = true

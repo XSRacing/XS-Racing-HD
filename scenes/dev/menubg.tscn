@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bwtqjoluxejx"]
+
+[ext_resource type="PackedScene" uid="uid://cda8ei02gk03m" path="res://assets/models/tracks/711/scenery/scenery.glb" id="1_eda3k"]
+[ext_resource type="PackedScene" uid="uid://cjdomtx43w4ea" path="res://assets/models/tracks/711/road/road.glb" id="2_s33o8"]
+[ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="3_ear2o"]
+[ext_resource type="Script" uid="uid://df45e22i6cjp3" path="res://scripts/env/day_night.gd" id="4_pfcyr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brlpi"]
+shader = ExtResource("3_ear2o")
+shader_parameter/time_of_day = 1.4290000678775
+shader_parameter/path_tilt_degrees = 20.0
+shader_parameter/compass_offset_degrees = 0.0
+shader_parameter/night_zenith = Color(0.01, 0.02, 0.06, 1)
+shader_parameter/night_horizon = Color(0.04, 0.07, 0.16, 1)
+shader_parameter/dawn_zenith = Color(0.18, 0.28, 0.55, 1)
+shader_parameter/dawn_horizon = Color(0.98, 0.58, 0.32, 1)
+shader_parameter/day_zenith = Color(0.14, 0.45, 0.88, 1)
+shader_parameter/day_horizon = Color(0.65, 0.85, 0.98, 1)
+shader_parameter/dusk_zenith = Color(0.16, 0.18, 0.44, 1)
+shader_parameter/dusk_horizon = Color(0.92, 0.36, 0.38, 1)
+shader_parameter/sun_color = Color(1, 0.92, 0.72, 1)
+shader_parameter/sun_size = 0.035
+shader_parameter/sun_glow = 1.40400006669
+shader_parameter/sun_rays = 0.35
+shader_parameter/moon_color = Color(0.75, 0.85, 1, 1)
+shader_parameter/moon_size = 0.0030000001425
+shader_parameter/star_density = 460.962019520695
+shader_parameter/star_twinkle = 10.0
+shader_parameter/horizon_curve = 3.0
+shader_parameter/milky_way_intensity = 0.21600001026
+shader_parameter/milky_way_tilt_deg = -26.845997000185
+shader_parameter/milky_way_core_col = Color(1, 0.78, 0.56, 1)
+shader_parameter/milky_way_arm_col = Color(0.36, 0.56, 0.95, 1)
+shader_parameter/galaxy_intensity = 0.0
+shader_parameter/planet_brightness = 0.0
+shader_parameter/meteor_frequency = 0.69200003287
+shader_parameter/day_haze_strength = 0.35
+shader_parameter/cirrus_strength = 0.0330000015675
+shader_parameter/contrail_strength = 0.0190000009025
+shader_parameter/cloud_coverage = 0.0
+shader_parameter/cloud_softness = 0.15
+shader_parameter/cloud_scale = 0.25
+shader_parameter/cloud_wind = Vector2(0.008, 0.003)
+shader_parameter/storm = 0.0
+shader_parameter/lightning_flash = 0.0
+shader_parameter/fog_amount = 0.0
+shader_parameter/fog_color = Color(0.76, 0.82, 0.88, 1)
+
+[sub_resource type="Sky" id="Sky_c3ovu"]
+sky_material = SubResource("ShaderMaterial_brlpi")
+
+[sub_resource type="Environment" id="Environment_gdeyp"]
+background_mode = 2
+sky = SubResource("Sky_c3ovu")
+
+[node name="Node3D" type="Node3D" unique_id=1276150542]
+
+[node name="scenery" parent="." unique_id=2004854273 instance=ExtResource("1_eda3k")]
+
+[node name="road" parent="." unique_id=1814445308 instance=ExtResource("2_s33o8")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=864015342]
+transform = Transform3D(-0.96226496, 0, -0.27211455, 0.07992841, 0.9558882, -0.2826468, 0.26011106, -0.29373083, -0.91981775, -43.088863, 1.6454601, 19.589302)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=71427309]
+environment = SubResource("Environment_gdeyp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1198038904 node_paths=PackedStringArray("world_environment")]
+shadow_enabled = true
+shadow_blur = 5.571
+script = ExtResource("4_pfcyr")
+world_environment = NodePath("..")
+time_of_day = 3.667
