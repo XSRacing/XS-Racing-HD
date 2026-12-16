@@ -41,6 +41,8 @@ buses/default_bus_layout="uid://b64kbfvrd1gc"
 
 GameData="*res://scripts/player/game_data.gd"
 Profile="*res://scripts/player/profile.gd"
+Settings="*uid://0hvldv6nrxb8"
+Wheel="*uid://c2dv1dbohdwj"
 Leaderboard="*res://scripts/player/leaderboard.gd"
 Console="*uid://c542bvjlmhcss"
 
