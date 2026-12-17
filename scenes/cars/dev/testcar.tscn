@@ -86,11 +86,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Camera3D/GridContainer" unique_id=337722675]
+[node name="Position" type="Label" parent="Camera3D/GridContainer" unique_id=337722675]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_vi3sr")
 theme_override_font_sizes/font_size = 110
-text = "--/--"
+text = "0/6"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1595293146]
 stream = ExtResource("2_fl0ry")

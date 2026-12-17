@@ -203,7 +203,7 @@ time_of_day = 1.826
 paused = true
 time_scale = 4.399999999999999
 path_tilt_degrees = -9.298000000000002
-compass_offset_degrees = 104.44999999999999
+compass_offset_degrees = 104.45
 day_energy = 1.44
 ambient_night = 1.665
 milky_way_base_tilt_deg = 21.230999999999995
@@ -304,3 +304,5 @@ shadow_enabled = true
 shadow_blur = 1.525
 distance_fade_enabled = true
 omni_range = 31.233294
+
+[node name="AIPath" type="Node" parent="." unique_id=196050338]

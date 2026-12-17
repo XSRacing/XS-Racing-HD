@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dt47vmy2m1rlc"]
+
+[ext_resource type="Script" uid="uid://svibrc5egsg8" path="res://scripts/ai/AIControl.gd" id="1_tml2t"]
+[ext_resource type="AudioStream" uid="uid://b6trt50rwnhr2" path="res://assets/sounds/car/ENGINT1.WAV" id="3_sqcnx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
+size = Vector3(2.1000001, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gdeyp"]
+size = Vector3(2, 1, 4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gdeyp"]
+height = 0.4375
+
+[node name="VehicleBody3D" type="VehicleBody3D" unique_id=1351597670]
+script = ExtResource("1_tml2t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=812456137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000007, 0, 0)
+shape = SubResource("BoxShape3D_gdeyp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=410055754]
+mesh = SubResource("BoxMesh_gdeyp")
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=76042270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, 1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=237203281]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.006250024, 0, 0)
+mesh = SubResource("CylinderMesh_gdeyp")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=909347931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.5, 1.5)
+use_as_traction = true
+use_as_steering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=2037901901]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.006250024, 0, 0)
+mesh = SubResource("CylinderMesh_gdeyp")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1665035874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, -1.5)
+use_as_traction = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=178970525]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.006250024, 0, 0)
+mesh = SubResource("CylinderMesh_gdeyp")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=710137904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.5, -1.5)
+use_as_traction = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=1822399991]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.006250024, 0, 0)
+mesh = SubResource("CylinderMesh_gdeyp")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1595293146]
+stream = ExtResource("3_sqcnx")
+autoplay = true
+max_distance = 75.85
+bus = &"car"
+
+[node name="Brakes" type="Node" parent="." unique_id=271180389]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Brakes" unique_id=412453618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6851244, 0, -2.2536933)
+light_color = Color(1, 0, 0.025978088, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Brakes" unique_id=1400281147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6148757, 0, -2.2536933)
+light_color = Color(1, 0, 0.025978088, 1)
