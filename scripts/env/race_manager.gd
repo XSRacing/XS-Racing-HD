@@ -19,6 +19,9 @@ extends Node3D
 ## Node that holds the foot-race slots. Leave empty to reuse the car grid.
 @export var foot_grid: Node
 
+## Racing line the AI cars follow (drag your Path3D here)
+@export var ai_path: Path3D
+
 ## Height added to each slot so wheels/feet don't spawn inside the road
 @export var spawn_height := 0.5
 @export var ai_count := 5
@@ -62,11 +65,13 @@ func start_race(on_foot: bool) -> void:
     for i in entries.size():
         var racer = entries[i].scene.instantiate()
 
-        # Set these BEFORE add_child so _ready() sees them (camera, debug overlay)
+        # Set these BEFORE add_child so _ready() sees them (camera, debug overlay, AI path)
         racer.is_player = entries[i].player
         racer.grid_position = i + 1
         if not entries[i].player and "debug_enabled" in racer:
             racer.debug_enabled = false   # one debug overlay is enough
+        if not entries[i].player and not on_foot and ai_path != null and "ai_path" in racer:
+            racer.ai_path = ai_path
         add_child(racer)
 
         var t: Transform3D = slots[i].global_transform

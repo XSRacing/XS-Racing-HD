@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cjdomtx43w4ea" path="res://assets/models/tracks/711/road/road.glb" id="1_df8ny"]
 [ext_resource type="Script" uid="uid://d0cei0r05fejk" path="res://scripts/env/race_manager.gd" id="1_igs58"]
+[ext_resource type="PackedScene" uid="uid://dt47vmy2m1rlc" path="res://scenes/cars/dev/aitestcar.tscn" id="2_3r67u"]
 [ext_resource type="PackedScene" uid="uid://gsc6figt1g7m" path="res://scenes/cars/dev/testcar.tscn" id="2_wece3"]
 [ext_resource type="PackedScene" uid="uid://cda8ei02gk03m" path="res://assets/models/tracks/711/scenery/scenery.glb" id="3_aa6nw"]
 [ext_resource type="Shader" uid="uid://f1esldltnc1t" path="res://scripts/shader/day_night.gdshader" id="4_payb6"]
@@ -106,11 +107,12 @@ reflected_light_source = 2
 tonemap_mode = 2
 glow_enabled = true
 
-[node name="Node3D" type="Node3D" unique_id=192928931 node_paths=PackedStringArray("car_grid")]
+[node name="Node3D" type="Node3D" unique_id=192928931 node_paths=PackedStringArray("car_grid", "ai_path")]
 script = ExtResource("1_igs58")
-car_scene = ExtResource("2_wece3")
+car_scene = ExtResource("2_3r67u")
 player_car_scene = ExtResource("2_wece3")
 car_grid = NodePath("Track/road/Racer")
+ai_path = NodePath("Track/road/Path3D")
 
 [node name="Track" type="Node" parent="." unique_id=1705345689]
 
@@ -304,5 +306,3 @@ shadow_enabled = true
 shadow_blur = 1.525
 distance_fade_enabled = true
 omni_range = 31.233294
-
-[node name="AIPath" type="Node" parent="." unique_id=196050338]
