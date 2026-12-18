@@ -1,9 +1,9 @@
 extends CanvasLayer
 
 @onready var position_label: Label = $Root/PositionLabel
-@onready var lap_label: Label = $Root/LapLabel
-@onready var lap_time_label: Label = $Root/LapTimeLabel
-@onready var speed_label: Label = $Root/SpeedLabel
+@onready var lap_label: Label = $Root/LapLapTimeContainer/LapLabel
+@onready var lap_time_label: Label = $Root/LapLapTimeContainer/LapTimeLabel
+@onready var speed_label: Label = $Root/SpeedContainer/SpeedLabel
 
 var car: VehicleBody3D
 var lap_time := 0.0
@@ -18,22 +18,25 @@ func _ready() -> void:
         visible = false
         return
 
-    # Safe defaults so we never show empty "P" or "0/0"
     _refresh_position()
     _refresh_lap()
-    speed_label.text = "000"
-    lap_time_label.text = "0:00.0"
+    if speed_label:
+        speed_label.text = "000"
+    if lap_time_label:
+        lap_time_label.text = "0:00.0"
 
 
 func _process(delta: float) -> void:
     if not car or not car.is_player:
         return
 
-    speed_label.text = "%03d" % int(car.speed_kmh)
+    if speed_label:
+        speed_label.text = "%03d" % int(car.speed_kmh)
 
     if car.can_race:
         lap_time += delta
-    lap_time_label.text = _format_time(lap_time)
+    if lap_time_label:
+        lap_time_label.text = _format_time(lap_time)
 
 
 func _format_time(t: float) -> String:
@@ -43,14 +46,14 @@ func _format_time(t: float) -> String:
 
 
 func _refresh_position() -> void:
-    position_label.text = "P%d" % race_position
+    if position_label:
+        position_label.text = "P%d" % race_position
 
 
 func _refresh_lap() -> void:
-    lap_label.text = "%d/%d" % [current_lap, total_laps]
+    if lap_label:
+        lap_label.text = "%d/%d" % [current_lap, total_laps]
 
-
-# ---------- Called by RaceManager ----------
 
 func set_position(pos: int) -> void:
     race_position = pos

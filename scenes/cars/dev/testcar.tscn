@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="2_vi3sr"]
 [ext_resource type="Script" uid="uid://dgapii8js3fdv" path="res://scripts/ui/hud.gd" id="4_tivhv"]
 [ext_resource type="Material" uid="uid://b0xtiyouqxhbw" path="res://materials/shadermaterial/texttest.tres" id="5_tivhv"]
+[ext_resource type="Texture2D" uid="uid://bki3ik5tnqrwg" path="res://assets/img/trackmaps/testmap.png" id="7_a7c32"]
+[ext_resource type="Script" uid="uid://cmofygp66j0w8" path="res://scripts/ui/minimap.gd" id="8_uugsn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
 size = Vector3(2.1000001, 1, 4)
@@ -144,54 +146,90 @@ mouse_filter = 2
 
 [node name="PositionLabel" type="Label" parent="HUD/Root" unique_id=2013114063]
 material = ExtResource("5_tivhv")
-layout_mode = 0
-offset_top = -40.0
-offset_right = 247.0
-offset_bottom = 255.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1098.0
+offset_right = -851.0
+offset_bottom = 196.0
+grow_horizontal = 0
 theme_override_fonts/font = ExtResource("2_vi3sr")
-theme_override_font_sizes/font_size = 226
+theme_override_font_sizes/font_size = 150
 text = "P"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LapLabel" type="Label" parent="HUD/Root" unique_id=337722675]
-material = ExtResource("5_tivhv")
+[node name="LapLapTimeContainer" type="GridContainer" parent="HUD/Root" unique_id=1322309626]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 183.0
-offset_right = 230.0
-offset_bottom = 327.0
+offset_left = 26.0
+offset_top = 814.0
+offset_right = 276.0
+offset_bottom = 1080.0
+
+[node name="LapLabel" type="Label" parent="HUD/Root/LapLapTimeContainer" unique_id=337722675]
+material = ExtResource("5_tivhv")
+layout_mode = 2
 theme_override_fonts/font = ExtResource("2_vi3sr")
 theme_override_font_sizes/font_size = 110
 text = "0/0"
+horizontal_alignment = 1
 
-[node name="LapTimeLabel" type="Label" parent="HUD/Root" unique_id=1350887172]
+[node name="LapTimeLabel" type="Label" parent="HUD/Root/LapLapTimeContainer" unique_id=1350887172]
 material = ExtResource("5_tivhv")
-layout_mode = 0
-offset_left = 24.0
-offset_top = 274.0
-offset_right = 274.0
-offset_bottom = 418.0
+layout_mode = 2
 theme_override_fonts/font = ExtResource("2_vi3sr")
 theme_override_font_sizes/font_size = 90
 text = "0:0.0"
+horizontal_alignment = 1
 
-[node name="SpeedLabel" type="Label" parent="HUD/Root" unique_id=452138955]
+[node name="SpeedContainer" type="GridContainer" parent="HUD/Root" unique_id=827679903]
+custom_minimum_size = Vector2(0, -0.235)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 620.0
+offset_top = 759.0
+offset_right = 944.0
+offset_bottom = 1077.0
+grow_horizontal = 2
+
+[node name="SpeedLabel" type="Label" parent="HUD/Root/SpeedContainer" unique_id=452138955]
 material = ExtResource("5_tivhv")
-layout_mode = 0
-offset_left = 1582.0
-offset_top = 828.0
-offset_right = 1906.0
-offset_bottom = 1024.0
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_vi3sr")
 theme_override_font_sizes/font_size = 150
 text = "000"
+horizontal_alignment = 1
+vertical_alignment = 2
 
-[node name="UnitLabel" type="Label" parent="HUD/Root" unique_id=2045220555]
+[node name="UnitLabel" type="Label" parent="HUD/Root/SpeedContainer" unique_id=2045220555]
 material = ExtResource("5_tivhv")
-layout_mode = 0
-offset_left = 1616.0
-offset_top = 953.0
-offset_right = 1932.0
-offset_bottom = 1116.0
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_vi3sr")
 theme_override_font_sizes/font_size = 90
 text = "KM/H"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TrackMap" type="TextureRect" parent="HUD/Root" unique_id=1566703948]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 256.0
+texture = ExtResource("7_a7c32")
+script = ExtResource("8_uugsn")
+map_world_min = Vector2(250, 250)
+map_world_max = Vector2(250, 250)
+
+[node name="PlayerMarker" type="ColorRect" parent="HUD/Root/TrackMap" unique_id=1179120645]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 151.0
+offset_right = 91.0
+offset_bottom = 151.0
+
+[node name="AiMarkers" type="Node2D" parent="HUD/Root/TrackMap" unique_id=1967774989]
+position = Vector2(96, 152)

@@ -145,6 +145,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.71422, 0.14207077, 46.140
 curve = SubResource("Curve3D_qh7fj")
 
 [node name="scenery" parent="Track" unique_id=1393536280 instance=ExtResource("3_aa6nw")]
+transform = Transform3D(1, 0, 0, 0, 1.2353836, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Triggers" type="Node" parent="." unique_id=1001749093]
 script = ExtResource("6_x4p7x")

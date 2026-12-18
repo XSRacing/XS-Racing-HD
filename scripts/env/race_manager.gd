@@ -44,18 +44,18 @@ func _ready() -> void:
     if _lap_manager == null:
         push_warning("RaceManager: no node in group 'lap_manager' found")
     start_race(false)   # false = cars, true = on foot
-    
+
+
 func _connect_lap_manager() -> void:
-        if _lap_manager == null:
-            return
+    if _lap_manager == null:
+        return
 
-        # Avoid double-connecting
-        if _lap_manager.lap_completed.is_connected(_on_lap_completed):
-            return
+    if _lap_manager.lap_completed.is_connected(_on_lap_completed):
+        return
 
-        _lap_manager.lap_completed.connect(_on_lap_completed)
-        _lap_manager.positions_changed.connect(_on_positions_changed)
-        _lap_manager.race_finished.connect(_on_race_finished)
+    _lap_manager.lap_completed.connect(_on_lap_completed)
+    _lap_manager.positions_changed.connect(_on_positions_changed)
+    _lap_manager.race_finished.connect(_on_race_finished)
 
 
 func _get_player_hud() -> CanvasLayer:
@@ -70,56 +70,64 @@ func _get_player_hud() -> CanvasLayer:
 
 
 func update_hud_positions() -> void:
-    var sorted = get_tree().get_nodes_in_group("racer")
-    # TODO: sort by actual race progress later
     var hud := _get_player_hud()
     if not hud:
         return
 
-    for i in sorted.size():
-        var car = sorted[i]
+    # Prefer lap_manager order when available
+    if _lap_manager and _lap_manager.order.size() > 0:
+        for i in _lap_manager.order.size():
+            var racer = _lap_manager.order[i]
+            if racer.is_player:
+                if hud.has_method("set_position"):
+                    hud.set_position(i + 1)
+                return
+
+    # Fallback: grid / spawn order
+    for i in racers.size():
+        var car = racers[i]
         if car.is_player:
+            if hud.has_method("set_position"):
+                hud.set_position(i + 1)
+            return
+
+
+func _on_lap_completed(lap: int, _time: float, _is_best: bool, _delta: float) -> void:
+    var hud := _get_player_hud()
+    if not hud:
+        return
+
+    var total := total_laps
+    if _lap_manager:
+        total = _lap_manager.total_laps
+
+    # lap = laps finished; show next lap number (capped at total)
+    var display_lap := clampi(lap + 1, 1, total)
+    if lap >= total:
+        display_lap = total
+
+    if hud.has_method("set_lap"):
+        hud.set_lap(display_lap, total)
+    if hud.has_method("on_lap_completed"):
+        hud.on_lap_completed()
+
+
+func _on_positions_changed(order: Array) -> void:
+    var hud := _get_player_hud()
+    if not hud:
+        return
+
+    for i in order.size():
+        var racer = order[i]
+        if racer.is_player:
             if hud.has_method("set_position"):
                 hud.set_position(i + 1)
             break
 
 
-func _on_lap_completed(lap: int, time: float, _is_best: bool, _delta: float) -> void:
-        var hud := _get_player_hud()
-        if not hud:
-            return
-
-        # lap_manager uses laps_completed (1 after first finish)
-        # Show current lap as min(lap + 1, total) while racing, or lap when finished
-        var total := total_laps
-        if _lap_manager:
-            total = _lap_manager.total_laps
-
-        var display_lap := clampi(lap + 1, 1, total)  # next lap number
-        if lap >= total:
-            display_lap = total
-
-        if hud.has_method("set_lap"):
-            hud.set_lap(display_lap, total)
-        if hud.has_method("on_lap_completed"):
-            hud.on_lap_completed()
-
-
-func _on_positions_changed(order: Array) -> void:
-        var hud := _get_player_hud()
-        if not hud:
-            return
-
-        for i in order.size():
-            var racer = order[i]
-            if racer.is_player:
-                if hud.has_method("set_position"):
-                    hud.set_position(i + 1)
-                break
-
-
 func _on_race_finished(_total_time: float) -> void:
     pass
+
 
 func start_race(on_foot: bool) -> void:
     _clear_racers()
@@ -143,15 +151,15 @@ func start_race(on_foot: bool) -> void:
     for i in entries.size():
         var racer = entries[i].scene.instantiate()
 
-        # Set these BEFORE add_child so _ready() sees them (camera, debug overlay, AI path)
+        # Set these BEFORE add_child so _ready() sees them
         racer.is_player = entries[i].player
         racer.grid_position = i + 1
         if not entries[i].player and "debug_enabled" in racer:
-            racer.debug_enabled = false   # one debug overlay is enough
+            racer.debug_enabled = false
         if not entries[i].player and not on_foot and ai_path != null:
-            if "ai_path" in racer:       # testcar2.gd
+            if "ai_path" in racer:
                 racer.ai_path = ai_path
-            elif "path" in racer:        # old AIControl.gd
+            elif "path" in racer:
                 racer.path = ai_path
         add_child(racer)
 
@@ -163,23 +171,26 @@ func start_race(on_foot: bool) -> void:
 
         racer.add_to_group("racer")
         if entries[i].player:
-            racer.add_to_group("player")   # only the player drives the lap timer
+            racer.add_to_group("player")
         racer.set_race_enabled(false)
 
         if _lap_manager:
             _lap_manager.register_racer(racer)
         racers.append(racer)
 
-        _connect_lap_manager()
+    # Connect once after all racers are registered
+    _connect_lap_manager()
 
-        
+    # Let HUD nodes finish _ready()
+    await get_tree().process_frame
 
-    # Cache player HUD after spawning
     _player_hud = _get_player_hud()
     if _player_hud:
-        if _player_hud:
-            _player_hud.set_position(1)
-            _player_hud.set_lap(1, total_laps)   # or _lap_manager.total_laps
+        _player_hud.set_position(1)
+        var total := total_laps
+        if _lap_manager:
+            total = _lap_manager.total_laps
+        _player_hud.set_lap(1, total)
 
     await _run_countdown()
 
@@ -187,6 +198,9 @@ func start_race(on_foot: bool) -> void:
         if is_instance_valid(racer):
             racer.set_race_enabled(true)
     race_started.emit()
+
+    # Refresh place at green light
+    update_hud_positions()
 
 
 func _run_countdown() -> void:
@@ -203,7 +217,7 @@ func _clear_racers() -> void:
     racers.clear()
     _player_hud = null
     if _lap_manager:
-        _lap_manager.reset_run()   # also clears registered racers
+        _lap_manager.reset_run()
 
 
 func _get_slots(grid: Node) -> Array:
