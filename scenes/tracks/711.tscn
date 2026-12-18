@@ -29,7 +29,7 @@ size = Vector3(21.268616, 11.242676, 1)
 size = Vector3(2.2114375, 76.801025, 68.78168)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wuxg6"]
-size = Vector3(3.9064484, 0.7406616, 16.731836)
+size = Vector3(3.9064484, 0.7406616, 17.115698)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3r67u"]
 render_priority = 0
@@ -113,6 +113,7 @@ car_scene = ExtResource("2_3r67u")
 player_car_scene = ExtResource("2_wece3")
 car_grid = NodePath("Track/road/Racer")
 ai_path = NodePath("Track/road/Path3D")
+spawn_height = 0.1
 
 [node name="Track" type="Node" parent="." unique_id=1705345689]
 
@@ -144,7 +145,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.71422, 0.14207077, 46.140
 curve = SubResource("Curve3D_qh7fj")
 
 [node name="scenery" parent="Track" unique_id=1393536280 instance=ExtResource("3_aa6nw")]
-visible = false
 
 [node name="Triggers" type="Node" parent="." unique_id=1001749093]
 script = ExtResource("6_x4p7x")
@@ -178,20 +178,31 @@ script = ExtResource("5_sh3ij")
 transform = Transform3D(1, 0, 0, 0, 0.9228716, 0.38510785, 0, -0.38510785, 0.9228716, -0.03213501, 6.2144637, 18.299473)
 shape = SubResource("BoxShape3D_wuxg6")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Triggers/SpeedBoostZone" unique_id=1904617491]
+transform = Transform3D(-2.01648, -0.009783963, 0.00124106, -0.018171167, 0.9305108, -3.278663, 0.0072642295, -0.38829955, -7.8569326, 0.015602112, 6.382118, 17.968449)
+mesh = SubResource("PlaneMesh_gdeyp")
+
 [node name="SpeedBoostZone2" type="Area3D" parent="Triggers" unique_id=776967444]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.83543, 1.279923, 57.569958)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.49715, 1.279923, 81.13068)
 script = ExtResource("5_sh3ij")
 
 [node name="s_b_z_2" type="CollisionShape3D" parent="Triggers/SpeedBoostZone2" unique_id=438442195]
-transform = Transform3D(1, 0, 0, 0, 0.9999945, 0.0033310056, 0, -0.0033310056, 0.9999945, 83.30684, 0.07842338, 23.651432)
+transform = Transform3D(1, 0, 0, 0, 0.9999945, 0.0033310056, 0, -0.0033310056, 0.9999945, -0.24468231, 0.07842338, 0.0907135)
 shape = SubResource("BoxShape3D_wuxg6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Triggers/SpeedBoostZone2" unique_id=1351875846]
-transform = Transform3D(-2.0164802, -0.009783964, 0.0012410572, -0.01956627, 1.0082754, 0.023762465, -0.00034856325, 0.0028128074, -8.513546, 83.44126, 0.025692701, 23.891697)
+transform = Transform3D(-2.0164802, -0.009783964, 0.0012410572, -0.01956627, 1.0082754, 0.023762465, -0.00034856325, 0.0028128074, -8.513546, -0.11026001, 0.025692701, 0.3309784)
 mesh = SubResource("PlaneMesh_gdeyp")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Triggers/SpeedBoostZone2" unique_id=1904617491]
-transform = Transform3D(-2.01648, -0.009783963, 0.00124106, -0.018171167, 0.9305108, -3.278663, 0.0072642295, -0.38829955, -7.8569326, 95.826584, -7.880176, -0.45610428)
+[node name="SpeedBoostZone3" type="Area3D" parent="Triggers" unique_id=242832406]
+transform = Transform3D(1, 0, 0, 0, 0.9997812, -0.02092047, 0, 0.02092047, 0.9997812, -42.62407, -21.932878, -82.6172)
+
+[node name="s_b_z_3" type="CollisionShape3D" parent="Triggers/SpeedBoostZone3" unique_id=794339227]
+transform = Transform3D(1, 0, 0, 0, 0.8881168, 0.4596163, 0, -0.4596163, 0.8881168, -1.5223389, 0.011419296, 3.5515213)
+shape = SubResource("BoxShape3D_wuxg6")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Triggers/SpeedBoostZone3" unique_id=360964439]
+transform = Transform3D(2.01648, 0.009784002, -0.0012403952, -0.017170157, 0.89182377, 3.9719224, 0.009388764, -0.47040126, 7.5302587, -1.5453186, 0.14637756, 3.5564804)
 mesh = SubResource("PlaneMesh_gdeyp")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=719550658]

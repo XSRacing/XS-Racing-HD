@@ -7,7 +7,7 @@ var can_race := false
 
 ## Racing line (set by race_manager.gd from its "Ai Path" export)
 @export var path: Path3D
-@export var max_engine_force := 1200.0
+@export var max_engine_force := 800.0
 @export var max_steer := 0.5            # Radians.
 @export var look_ahead := 12.0          # Metres along the path.
 @export var max_speed := 40.0           # m/s.

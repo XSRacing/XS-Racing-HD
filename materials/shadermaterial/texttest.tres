@@ -1,0 +1,38 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0xtiyouqxhbw"]
+
+[ext_resource type="Shader" uid="uid://jioci3j1xr7v" path="res://scripts/shader/texttest.gdshader" id="1_qd4v8"]
+
+[resource]
+shader = ExtResource("1_qd4v8")
+shader_parameter/top_color = Color(1, 0, 0.20233774, 1)
+shader_parameter/bottom_color = Color(0, 0.98538494, 1, 1)
+shader_parameter/gradient_mix = 1.0
+shader_parameter/gradient_power = 0.30000001192093
+shader_parameter/rim_color = Color(0.2, 0.95, 1, 0.95)
+shader_parameter/rim_width = 0.0
+shader_parameter/rim_intensity = 1.2
+shader_parameter/rim_pulse_speed = 3.5
+shader_parameter/rim_pulse_amount = 0.25
+shader_parameter/use_glow = true
+shader_parameter/glow_color = Color(0, 1, 0.19423676, 1)
+shader_parameter/glow_size = 3.0
+shader_parameter/glow_intensity = 1.0
+shader_parameter/chroma_split = 1.4
+shader_parameter/chroma_pulse = 0.35
+shader_parameter/chroma_boost = 0.45
+shader_parameter/scanline_density = 0.0
+shader_parameter/scanline_strength = 0.0
+shader_parameter/scanline_scroll = -20.0
+shader_parameter/shine_color = Color(1, 0.98895144, 0.99723786, 0.1882353)
+shader_parameter/shine_width = 0.18400000734297
+shader_parameter/shine_speed = 0.3690000175275
+shader_parameter/shine_angle = 0.4
+shader_parameter/wave_amp = 0.0
+shader_parameter/wave_freq = 6.0
+shader_parameter/wave_speed = 2.0
+shader_parameter/glitch_amount = 0.0490000023275
+shader_parameter/glitch_speed = 14.0
+shader_parameter/glitch_rgb_split = 4.3830002081925
+shader_parameter/brightness = 1.062000026695
+shader_parameter/opacity = 1.0
+shader_parameter/energy_mix = 0.662000031445

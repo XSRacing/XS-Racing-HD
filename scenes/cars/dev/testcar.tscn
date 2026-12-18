@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://gsc6figt1g7m"]
 
 [ext_resource type="Script" uid="uid://cfsoyoh387lou" path="res://scripts/car/testcar2.gd" id="1_aqdhn"]
+[ext_resource type="Shader" uid="uid://c1nos3py7c746" path="res://scripts/shader/boost_pad.gdshader" id="1_vi3sr"]
 [ext_resource type="AudioStream" uid="uid://b6trt50rwnhr2" path="res://assets/sounds/car/ENGINT1.WAV" id="2_fl0ry"]
 [ext_resource type="FontFile" uid="uid://bk74biaxtpo4f" path="res://assets/fonts/Clickuper.ttf" id="2_vi3sr"]
+[ext_resource type="Script" uid="uid://dgapii8js3fdv" path="res://scripts/ui/hud.gd" id="4_tivhv"]
+[ext_resource type="Material" uid="uid://b0xtiyouqxhbw" path="res://materials/shadermaterial/texttest.tres" id="5_tivhv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gdeyp"]
 size = Vector3(2.1000001, 1, 4)
@@ -10,18 +13,41 @@ size = Vector3(2.1000001, 1, 4)
 [sub_resource type="BoxMesh" id="BoxMesh_gdeyp"]
 size = Vector3(2, 1, 4)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gavh8"]
+render_priority = 0
+shader = ExtResource("1_vi3sr")
+shader_parameter/color_a = Color(0, 0.9068794, 1, 1)
+shader_parameter/color_b = Color(1, 0.016462684, 0, 1)
+shader_parameter/intensity = 8.0
+shader_parameter/base_glow = 0.0
+shader_parameter/chevron_count = 1.0
+shader_parameter/chevron_slope = 0.0
+shader_parameter/chevron_width = 0.05000000074506
+shader_parameter/chevron_softness = 0.08
+shader_parameter/scroll_speed = 1.2
+shader_parameter/reverse = false
+shader_parameter/swap_uv = false
+shader_parameter/border_width = 0.06
+shader_parameter/border_strength = 1.0
+shader_parameter/edge_fade = 0.15
+shader_parameter/pulse_speed = 4.0
+shader_parameter/pulse_amount = 0.25
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_gdeyp"]
+material = SubResource("ShaderMaterial_gavh8")
 height = 0.4375
 
-[node name="VehicleBody3D" type="VehicleBody3D" unique_id=1351597670 node_paths=PackedStringArray("brake_lights", "engine_audio")]
+[node name="VehicleBody3D" type="VehicleBody3D" unique_id=1351597670 node_paths=PackedStringArray("engine_audio")]
 script = ExtResource("1_aqdhn")
-steer_speed = 1.8
-brake_lights = NodePath("Brakes")
-boost_capacity = 198.0
+steer_speed = 1.0
+steer_return_speed = 0.6
+brake_force = 64.5
+stiffness = 57.0
+damping = 1.13
+roll_influence = 0.0
+respawn_height = 0.8
+ai_skill = 0.5
 engine_audio = NodePath("AudioStreamPlayer3D")
-engine_pitch_idle = 0.35
-engine_pitch_max = 2.6
-engine_volume_idle_db = -12.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=812456137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000007, 0, 0)
@@ -66,6 +92,8 @@ mesh = SubResource("CylinderMesh_gdeyp")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1595293146]
 stream = ExtResource("2_fl0ry")
+attenuation_model = 2
+volume_db = -35.388
 autoplay = true
 max_distance = 75.85
 bus = &"car"
@@ -86,19 +114,6 @@ light_color = Color(1, 0, 0.025978088, 1)
 transform = Transform3D(-1, -8.881784e-16, -8.742278e-08, -1.4190106e-08, 0.98673886, 0.16231589, 8.626345e-08, 0.16231589, -0.98673886, 0, 1.8888223, -5.365226)
 fov = 68.90669
 
-[node name="GridContainer" type="GridContainer" parent="Cameras/ChaseCam" unique_id=1709619032]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Position" type="Label" parent="Cameras/ChaseCam/GridContainer" unique_id=337722675]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_vi3sr")
-theme_override_font_sizes/font_size = 110
-text = "0/6"
-
 [node name="BumperCam" type="Camera3D" parent="Cameras" unique_id=628878091]
 transform = Transform3D(-1, 2.2204463e-16, -8.742278e-08, -2.5770053e-09, 0.9995655, 0.02947751, 8.7384784e-08, 0.029477509, -0.9995655, 0, 0.08406353, 1.9882069)
 fov = 68.90669
@@ -107,6 +122,76 @@ fov = 68.90669
 transform = Transform3D(-1, 2.2204463e-16, -8.742278e-08, -2.5770053e-09, 0.9995655, 0.029477509, 8.7384784e-08, 0.029477509, -0.9995655, 0, 0.81364685, 0.85543144)
 fov = 68.90669
 
+[node name="MidLookBackCam" type="Camera3D" parent="Cameras" unique_id=861545583]
+transform = Transform3D(1, 2.5770062e-09, 3.797851e-11, -2.5770053e-09, 0.9995654, 0.029477509, 3.799272e-11, -0.029477509, 0.9995654, 0, 0.81364685, 0.85543144)
+fov = 68.90669
+
 [node name="LookBackCam" type="Camera3D" parent="Cameras" unique_id=725980390]
 transform = Transform3D(1, -1.4190107e-08, 1.7368623e-07, 2.1397074e-08, 0.99913585, -0.041564777, -1.7294633e-07, 0.041564777, 0.99913585, 0, 1.8888223, 6.6177454)
 fov = 68.90669
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1782396488]
+script = ExtResource("4_tivhv")
+
+[node name="Root" type="Control" parent="HUD" unique_id=10142523]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PositionLabel" type="Label" parent="HUD/Root" unique_id=2013114063]
+material = ExtResource("5_tivhv")
+layout_mode = 0
+offset_top = -40.0
+offset_right = 247.0
+offset_bottom = 255.0
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 226
+text = "P"
+
+[node name="LapLabel" type="Label" parent="HUD/Root" unique_id=337722675]
+material = ExtResource("5_tivhv")
+layout_mode = 0
+offset_left = 24.0
+offset_top = 183.0
+offset_right = 230.0
+offset_bottom = 327.0
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 110
+text = "0/0"
+
+[node name="LapTimeLabel" type="Label" parent="HUD/Root" unique_id=1350887172]
+material = ExtResource("5_tivhv")
+layout_mode = 0
+offset_left = 24.0
+offset_top = 274.0
+offset_right = 274.0
+offset_bottom = 418.0
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 90
+text = "0:0.0"
+
+[node name="SpeedLabel" type="Label" parent="HUD/Root" unique_id=452138955]
+material = ExtResource("5_tivhv")
+layout_mode = 0
+offset_left = 1582.0
+offset_top = 828.0
+offset_right = 1906.0
+offset_bottom = 1024.0
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 150
+text = "000"
+
+[node name="UnitLabel" type="Label" parent="HUD/Root" unique_id=2045220555]
+material = ExtResource("5_tivhv")
+layout_mode = 0
+offset_left = 1616.0
+offset_top = 953.0
+offset_right = 1932.0
+offset_bottom = 1116.0
+theme_override_fonts/font = ExtResource("2_vi3sr")
+theme_override_font_sizes/font_size = 90
+text = "KM/H"
